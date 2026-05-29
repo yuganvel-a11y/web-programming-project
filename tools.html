@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Student Tools</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="personalinfo.html">Personal Info</a>
+        <a href="tools.html">Tools</a>
+    </nav>
+</header>
+
+<!-- TOOLS CONTAINER -->
+<div class="tools-container">
+
+    <!-- CALCULATOR -->
+    <div class="tool-card">
+        <h3>🔢 Calculator</h3>
+
+        <input type="number" id="c1" placeholder="Number 1">
+        <input type="number" id="c2" placeholder="Number 2">
+
+        <button onclick="add()">+</button>
+        <button onclick="sub()">-</button>
+        <button onclick="mul()">*</button>
+        <button onclick="div()">/</button>
+
+        <p id="calcResult"></p>
+    </div>
+
+    <!-- BMI -->
+    <div class="tool-card">
+        <h3>⚖ BMI Checker</h3>
+
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (cm)">
+
+        <button onclick="bmi()">Calculate</button>
+
+        <p id="bmiResult"></p>
+    </div>
+
+    <!-- TAX -->
+    <div class="tool-card">
+        <h3>💰 Income Tax</h3>
+
+        <input type="number" id="income" placeholder="Monthly Income (RM)">
+
+        <button onclick="tax()">Calculate</button>
+
+        <p id="taxResult"></p>
+    </div>
+
+    <!-- UNIT CONVERTER -->
+    <div class="tool-card">
+        <h3>📏 Unit Converter</h3>
+
+        <input type="number" id="meters" placeholder="Meters">
+
+        <button onclick="convert()">Convert to KM</button>
+
+        <p id="unitResult"></p>
+    </div>
+
+</div>
+
+<script>
+
+/* CALCULATOR */
+function add() {
+    let a = Number(document.getElementById("c1").value);
+    let b = Number(document.getElementById("c2").value);
+    document.getElementById("calcResult").innerText = "Result: " + (a + b);
+}
+
+function sub() {
+    let a = Number(document.getElementById("c1").value);
+    let b = Number(document.getElementById("c2").value);
+    document.getElementById("calcResult").innerText = "Result: " + (a - b);
+}
+
+/* NEW */
+function mul() {
+    let a = Number(document.getElementById("c1").value);
+    let b = Number(document.getElementById("c2").value);
+    document.getElementById("calcResult").innerText = "Result: " + (a * b);
+}
+
+/* NEW */
+function div() {
+    let a = Number(document.getElementById("c1").value);
+    let b = Number(document.getElementById("c2").value);
+
+    if (b === 0) {
+        document.getElementById("calcResult").innerText = "Cannot divide by zero";
+    } else {
+        document.getElementById("calcResult").innerText = "Result: " + (a / b);
+    }
+}
+/* BMI */
+function bmi() {
+    let w = Number(document.getElementById("weight").value);
+    let h = Number(document.getElementById("height").value) / 100;
+
+    let result = w / (h * h);
+
+    document.getElementById("bmiResult").innerText =
+        "BMI: " + result.toFixed(2);
+}
+
+/* TAX (simple student version) */
+function tax() {
+    let income = Number(document.getElementById("income").value);
+
+    let tax = 0;
+
+    if (income <= 5000) {
+        tax = 0;
+    } else if (income <= 10000) {
+        tax = income * 0.05;
+    } else {
+        tax = income * 0.1;
+    }
+
+    document.getElementById("taxResult").innerText =
+        "Tax: RM " + tax.toFixed(2);
+}
+
+/* UNIT CONVERTER */
+function convert() {
+    let m = Number(document.getElementById("meters").value);
+
+    let km = m / 1000;
+
+    document.getElementById("unitResult").innerText =
+        km + " km";
+}
+
+</script>
+
+</body>
+
+</html>
